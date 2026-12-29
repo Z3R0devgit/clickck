@@ -1,0 +1,39 @@
+CLICKCK — TOP-ORIGIN START-BUTTON GLOW FIX
+
+This package is based on the supplied TypeScript-fix ZIP. It preserves the existing
+counter, local saving, critical-hit behavior, setup setting, status LED, and code fix.
+
+Animation correction
+- All five native .anim files have been vertically flipped frame-by-frame.
+- The normal and critical hit effects now originate at the TOP-CENTRE edge of the
+  72x16 front display (the Start-button side) and spread down/across the display.
+- The calm idle glow is vertically flipped to sit along the same top edge.
+- The original colors, timing, 30 FPS hit animation, 20 FPS idle loop, and frame count
+  are preserved. The one-shot hit animations still finish on a transparent frame.
+- No button artwork or text has been added.
+
+Preserved behavior
+- Local saving after every successful click.
+- OK and Start short taps add clicks; holding Start does nothing.
+- The wheel has no effect; there is no reset or decrement gesture.
+- Critical hit chance and +5 award are preserved.
+- Start still triggers the blue status LED notification.
+- Setup's one-time "Delete saved clicks on next launch?" setting is preserved.
+- The animation element uses the supported display-element fields; no width/height
+  properties are added to the raw animation element.
+
+INSTALL
+1. Extract this ZIP.
+2. Drag the complete included `src` folder into the original `clickck` project folder
+   (the folder containing package.json). Choose Replace.
+3. In Terminal, from the original project folder, run:
+   ~/.busy-emulator/bin/busy-emulator typecheck
+4. Then run:
+   ~/.busy-emulator/bin/busy-emulator dev --once
+5. To inspect the front display:
+   ~/.busy-emulator/bin/busy-emulator screenshot --scale 8
+6. If anything looks wrong, collect:
+   ~/.busy-emulator/bin/busy-emulator logs --since-run
+
+Local validation performed on the animation binary structure and decoded frame pixels.
+The updated app still needs to be built and exercised in the user's Mac emulator.
